@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File convert </title>
+    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <style>
+        h1{
+            display: flex;
+            justify-content: center;
+            font-family:'Times New Roman', Times, serif;
+            color: red;
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        #output{
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1> word to pdf converter </h1>
+    <div class="container">
+    
+    <input type="file" id="upload" accept=".docx">
+    <button onclick="convertToPDF()">Convert</button>
+    </div>
+
+    <div id="output"></div>
+<script>
+    let htmlcontent = "";
+
+    document.getElementById("upload").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+
+       if (!file) {
+        alert("No file selected");
+        return;
+    }
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+    mammoth.convertToHtml({
+        arrayBuffer: event.target.result
+    })
+            .then (function(result) {
+                htmlcontent = result.value;
+                document.getElementById("output").innerHTML = htmlcontent;
+            })
+            .catch(err => console.log(err));
+
+        };
+        reader.readAsArrayBuffer(file);
+    });
+
+    function convertToPDF(){
+        if (!htmlcontent){
+            alert("please upload a word file first!")
+            return ;
+        }
+
+        const element = document.getElementById("output");
+        html2pdf().from(element).save("output.pdf")
+    }
+</script>
+</body>
+</html>

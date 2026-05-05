@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #4a6cf7;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: relative;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+        }
+
+        .profile img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #4a6cf7;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #4a6cf7;
+            color: white;
+            border-radius: 50%;
+            padding: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .profile-info h2 {
+            margin: 0;
+        }
+
+        .details {
+            margin-top: 30px;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .card {
+            background: #f9fafc;
+            padding: 12px;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .value {
+            color: #666;
+        }
+
+        .edit-icon {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            cursor: pointer;
+            color: #4a6cf7;
+        }
+
+        .edit-field {
+            display: none;
+            margin-top: 8px;
+        }
+
+        .edit-field input {
+            width: 100%;
+            padding: 6px;
+            margin-bottom: 5px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .actions button {
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .save-all-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            padding: 10px 20px;
+            background: #4a6cf7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .save-all-btn:hover {
+            background: #3b5be0;
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">User Dashboard</div>
+
+    <div class="container">
+        <button onclick="saveAll()" class="save-all-btn">💾 Save</button>
+
+        <div class="profile">
+
+            <div class="profile-img-wrapper">
+                <img id="profilePic">
+                <label class="upload-btn">
+                    📷
+                    <input type="file" onchange="previewImage(event)">
+                </label>
+            </div>
+
+            <div class="profile-info">
+                <h2 id="nameDisplay"></h2>
+                <p></p>
+            </div>
+
+        </div>
+
+        <div class="details">
+            <h3>Personal Information</h3>
+
+
+
+            <div class="card">
+                <div class="label">Username</div>
+                <div class="value" id="username"></div>
+            </div>
+
+            <div class="card">
+                <div class="label">Email</div>
+                <div class="value" id="email"></div>
+            </div>
+
+
+
+            <div class="card" data-field="address">
+                <div class="label">Address</div>
+                <div class="value" id="address"></div>
+                <span class="edit-icon" onclick="editField(this)">✏️</span>
+
+                <div class="edit-field">
+                    <input type="text">
+                    <div class="error-msg"></div>
+
+                </div>
+            </div>
+
+
+            <div class="card" data-field="first_name">
+                <div class="label">First Name</div>
+                <div class="value" id="first_name"></div>
+                <span class="edit-icon" onclick="editField(this)">✏️</span>
+
+                <div class="edit-field">
+                    <input type="text">
+                    <div class="error-msg"></div>
+
+                </div>
+            </div>
+
+
+            <div class="card" data-field="last_name">
+                <div class="label">Last Name</div>
+                <div class="value" id="last_name"></div>
+                <span class="edit-icon" onclick="editField(this)">✏️</span>
+
+                <div class="edit-field">
+                    <input type="text">
+                    <div class="error-msg"></div>
+
+                </div>
+            </div>
+
+
+
+
+            <div class="card" data-field="phone_number">
+                <div class="label">Phone number</div>
+                <div class="value" id="phone_number"></div>
+                <span class="edit-icon" onclick="editField(this)">✏️</span>
+
+                <div class="edit-field">
+                    <input type="text" maxlength="10">
+                    <div class="error-msg"></div>
+                </div>
+            </div>
+
+
+            <div class="card" data-field="city">
+                <div class="label">City</div>
+                <div class="value" id="city"></div>
+                <span class="edit-icon" onclick="editField(this)">✏️</span>
+
+                <div class="edit-field">
+                    <input type="text">
+                    <div class="error-msg"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    </div>
+
+    <script>
+
+
+        async function refreshAccessToken() {
+
+
+            const res = await fetch("/api/refresh/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    refresh: localStorage.getItem("refresh_token")
+                })
+            })
+            const data = await res.json();
+            if (data.access) {
+                localStorage.setItem("access_token", data.access);
+                return data.access;
+            } else {
+                throw new Error("Refresh token expired");
+            }
+        }
+
+        function getToken() {
+            return localStorage.getItem("access_token")
+        }
+
+        let updatedData = {};
+
+        async function loadProfile() {
+            try {
+
+                let res = await fetch("/api/userprofile/", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + getToken(),
+                        "Content-Type": "application/json"
+                    }
+                });
+
+
+                if (res.status === 401) {
+                    const newToken = await refreshAccessToken();
+
+
+                    token = newToken;
+                    res = await fetch("/api/userprofile/", {
+                        method: "GET",
+                        headers: {
+                            "Authorization": "Bearer " + token,
+                            "Content-Type": "application/json"
+                        }
+                    });
+                }
+
+                const data = await res.json();
+
+                document.getElementById("username").innerText = data.username || "";
+                document.getElementById("first_name").innerText = data.first_name || "";
+                document.getElementById("last_name").innerText = data.last_name || "";
+                document.getElementById("email").innerText = data.email || "";
+                document.getElementById("address").innerText = data.address || "";
+                document.getElementById("phone_number").innerText = data.phone_number || "";
+                document.getElementById("city").innerText = data.city || "";
+
+
+                document.getElementById("nameDisplay").innerText =
+                    (data.first_name || "") + " " + (data.last_name || "");
+
+
+                if (data.profile_image) {
+                    document.getElementById("profilePic").src = data.profile_image;
+                }
+
+            } catch (err) {
+                console.error(err);
+
+                alert("Session expired. Please login again.");
+                window.location.href = "/";
+            }
+        }
+
+        loadProfile();
+
+
+
+        async function previewImage(event) {
+            const file = event.target.files[0];
+            const img = document.getElementById("profilePic");
+
+
+            img.src = URL.createObjectURL(file);
+
+            const formData = new FormData();
+            formData.append("profile_image", file);
+
+            try {
+                await fetch("/api/userprofile/", {
+                    method: "PATCH",
+                    headers: {
+                        "Authorization": "Bearer " + getToken()
+                    },
+                    body: formData
+                });
+            } catch (err) {
+                console.error("Image upload error:", err);
+            }
+        }
+
+
+        function editField(icon) {
+            const card = icon.parentElement;
+
+            const valueDiv = card.querySelector(".value");
+            const input = card.querySelector("input");
+            const fieldName = card.dataset.field;
+            const errorDiv = card.querySelector(".error-msg");
+
+
+            valueDiv.style.display = "none";
+            card.querySelector(".edit-field").style.display = "block";
+
+            input.value = valueDiv.innerText;
+
+
+            input.oninput = function () {
+                updatedData[fieldName] = input.value;
+
+                let error = ""
+                if (fieldName === "phone_number") {
+                    error = validate_phone_number(input.value);
+                }
+
+                if (fieldName === "city"){
+                    error = validate_city(input.value);
+                }
+
+                if (fieldName === "address") {
+                    error = validate_address(input.value);
+                }
+
+                if (errorDiv) {
+                    errorDiv.innerText = error || "";
+                }
+
+                console.log("Updated:", updatedData);
+                console.log("Error:", error)
+            };
+        }
+
+
+
+
+        function validate_phone_number(value) {
+            if (!/^\d+$/.test(value)) {
+                return "Only digits allowed";
+            }
+
+            if (value.length !== 10) {
+                return "phone number must be 10 digits";
+            }
+
+            return "";
+
+        }
+        
+        function validate_city(value) {
+            if (value.length > 255) {
+                return "City name too long"
+            }
+
+            if (value.length < 2 ) {
+                return "City name too short"
+            }
+
+            if (!/^[A-Za-z]+$/.test(value)){
+                return "Only letters allowed"
+            }
+
+            return "";
+        }
+        
+        function validate_address(value){
+            if (value.length < 5 ){
+                return "Address too short"
+            }
+        }
+
+
+        async function saveAll() {
+            if (Object.keys(updatedData).length === 0) {
+                alert("No changes to update");
+                return;
+            }
+
+
+
+
+            const res = await fetch("/api/userprofile/", {
+                method: "PATCH",
+                headers: {
+                    "Authorization": "Bearer " + getToken(),
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(updatedData)
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                let errorMsg = Object.values(data)
+                    .flat()
+                    .join("\n");
+
+
+                alert(errorMsg);
+                return;
+            }
+
+
+
+            Object.keys(updatedData).forEach(field => {
+                if (document.getElementById(field)) {
+                    document.getElementById(field).innerText = data[field];
+                }
+            });
+
+
+            updatedData = {};
+            alert("Updated Successfully");
+
+            document.querySelectorAll(".edit-field").forEach(el => {
+                el.style.display = "none";
+            });
+
+            document.querySelectorAll(".value").forEach(el => {
+                el.style.display = "block";
+            });
+        }
+
+        
+
+
+
+    </script>
+</body>
+
+</html>
